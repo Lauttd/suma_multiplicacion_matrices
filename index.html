@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- DOCTYPE le dice al navegador que esto es una página HTML moderna -->
+
+<html lang="es">
+<!-- lang="es" le dice al navegador que el idioma es español -->
+
+<head>
+    <!-- HEAD contiene información sobre la página que el usuario NO ve directamente.
+         Acá van el título, los estilos CSS, fuentes, etc. -->
+
+    <title>Matrices SyntaxTech</title>
+    <!-- TITLE es el texto que aparece en la pestaña del navegador -->
+
+    <style>
+        /* Todo lo que está acá dentro es CSS: define cómo se ve la página */
+
+        /* .matrix-grid se aplica a los divs que contienen los inputs de cada matriz.
+           display: inline-grid → pone los inputs en una grilla.
+           gap: 5px            → espacio entre cada input.
+           margin: 10px        → espacio alrededor de la grilla.
+           padding: 10px       → espacio interno (entre el borde y los inputs).
+           border              → dibuja un borde gris alrededor de la grilla. */
+        .matrix-grid {
+            display: inline-grid;
+            gap: 5px;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        /* Achicamos todos los inputs para que quepan bien en la grilla */
+        input { width: 40px; }
+    </style>
+</head>
+
+<body>
+    <!-- BODY contiene todo lo que el usuario SÍ puede ver en la página -->
+
+    <h2>Operaciones con Matrices</h2>
+    <!-- h2 es un título de segundo nivel (el más grande sería h1) -->
+
+    <!-- INPUT de filas: el usuario escribe cuántas filas va a tener la matriz.
+         type="number" → solo acepta números.
+         id="f"        → con este id lo buscamos desde JavaScript (getElementById('f')) -->
+    <input type="number" id="f" placeholder="Filas">
+
+    <!-- INPUT de columnas: igual que el de filas pero para columnas -->
+    <input type="number" id="c" placeholder="Columnas">
+
+    <!-- BOTÓN Generar: cuando el usuario hace clic, llama a generarMatrices() en script.js.
+         onclick="..." → ejecuta código JavaScript al hacer clic -->
+    <button onclick="generarMatrices()">Generar</button>
+
+    <!-- DIV contenedor: acá JavaScript va a dibujar las dos matrices con sus inputs.
+         Empieza vacío. Lo llenamos desde script.js -->
+    <div id="contenedor"></div>
+
+    <!-- BOTÓN Sumar: llama a operar('sumar') en script.js.
+         'sumar' tiene que coincidir EXACTAMENTE con la ruta del servidor (/api/sumar) -->
+    <button onclick="operar('sumar')">Sumar</button>
+
+    <!-- BOTÓN Multiplicar: igual que el de sumar pero para multiplicar -->
+    <button onclick="operar('multiplicar')">Multiplicar</button>
+
+    <h3>Resultado:</h3>
+
+    <!-- DIV resultado: acá JavaScript va a mostrar la matriz resultado.
+         Empieza vacío. Lo llenamos desde mostrarResultado() en script.js -->
+    <div id="resultado"></div>
+
+    <!-- SCRIPT: cargamos el archivo JavaScript al FINAL del body.
+         Tiene que estar al final para que el HTML ya esté cargado
+         cuando el script intente buscar elementos por su id. -->
+    <script src="script.js"></script>
+</body>
+
+</html>
